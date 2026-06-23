@@ -9,6 +9,7 @@
    - Lấy `refund_transaction_id` (Refund row): `WHERE transaction_type = 'Refund' AND refund_transaction_id = '{transaction_no}'` → lấy `transaction_id` (dạng R...)
 4. Với ticket có `refund_transaction_id` hợp lệ (dạng R...): comment **ĐỒNG Ý CẤN TRỪ** + chuyển transition ID **31** ("Send response to partner" → "Waiting for partner response")
 5. Với ticket không có refund row: bỏ qua, không comment, không transition
+6. Với ticket loại **"Ghi nhận cấn trừ"** (description chứa "Grab xác nhận thực hiện cấn trừ"): chuyển transition ID **91** ("Duplicated" → "Rejected") — không cần query ClickHouse
 
 ## Kết quả gửi theo bảng
 
